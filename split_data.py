@@ -24,7 +24,6 @@ def split_dataset(data_dir='./data', train_ratio=0.4, val_ratio=0.1, seed=42):
         if test_dir.exists():
             shutil.rmtree(test_dir)
     
-    # Collect all image files in the root data directory (not subdirectories)
     valid_extensions = {'.jpg', '.jpeg', '.png', '.bmp', '.webp', '.JPEG', '.JPG', '.PNG', '.BMP', '.WEBP'}
     image_files = []
     
@@ -38,11 +37,9 @@ def split_dataset(data_dir='./data', train_ratio=0.4, val_ratio=0.1, seed=42):
     
     print(f"Found {len(image_files)} images in {data_dir}")
     
-    # Shuffle images with fixed seed for reproducibility
     random.seed(seed)
     random.shuffle(image_files)
     
-    # Split into train, val, and test
     train_split_idx = int(len(image_files) * train_ratio)
     val_split_idx = int(len(image_files) * (train_ratio + val_ratio))
     
@@ -76,12 +73,6 @@ def split_dataset(data_dir='./data', train_ratio=0.4, val_ratio=0.1, seed=42):
         shutil.move(str(file), str(test_dir / file.name))
         if (i + 1) % 1000 == 0:
             print(f"  Moved {i + 1}/{len(test_files)} test images...")
-    
-    print("\n Done!")
-    print(f"  Training images:   {train_dir}")
-    print(f"  Validation images: {val_dir}")
-    print(f"  Test images:       {test_dir}")
-
 
 if __name__ == '__main__':
     split_dataset()

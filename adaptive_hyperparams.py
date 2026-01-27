@@ -6,12 +6,6 @@ import math
 
 class AdaptiveLossWeights:    
     def __init__(self, config: Dict, mode: str = 'magnitude'):
-        """
-        Args:
-            config: Training configuration with initial lambda values
-            mode: 'magnitude' (balance by loss magnitude) or 
-                  'curriculum' (stage-based adjustment)
-        """
         self.mode = mode
         self.config = config
         
@@ -41,8 +35,7 @@ class AdaptiveLossWeights:
         target_scale = 1.0 / (loss_magnitudes + 1e-8)
         target_scale = target_scale / target_scale.mean()
         
-        # Apply scaling with dampening (don't change too fast)
-        alpha = 0.1  # Dampening factor
+        alpha = 0.1
         for i, key in enumerate(self.initial_weights.keys()):
             current = self.weights[key]
             target = self.initial_weights[key] * target_scale[i]
@@ -56,17 +49,16 @@ class AdaptiveLossWeights:
             self.weights['lambda_adversarial'] *= min(1.5, 1.0 + progress)  # Increase adversarial
     
     def update_curriculum_based(self, epoch: int, total_epochs: int):
-        """Stage-based weight adjustment"""
         progress = epoch / total_epochs
         
-        if progress < 0.3:  # Early stage: focus on reconstruction
+        if progress < 0.3:
             self.weights['lambda_l1'] = self.initial_weights['lambda_l1'] * 2.0
             self.weights['lambda_perceptual'] = self.initial_weights['lambda_perceptual'] * 1.5
             self.weights['lambda_adversarial'] = self.initial_weights['lambda_adversarial'] * 0.3
             self.weights['lambda_style'] = self.initial_weights['lambda_style'] * 0.5
-        elif progress < 0.6:  # Middle stage: balanced
+        elif progress < 0.6:
             self.weights = self.initial_weights.copy()
-        else:  # Late stage: focus on realism
+        else:
             self.weights['lambda_adversarial'] = self.initial_weights['lambda_adversarial'] * 1.5
             self.weights['lambda_style'] = self.initial_weights['lambda_style'] * 1.5
             self.weights['lambda_contrastive'] = self.initial_weights['lambda_contrastive'] * 1.2
@@ -79,7 +71,6 @@ class AdaptiveLossWeights:
             self.update_curriculum_based(epoch, total_epochs)
     
     def get_weights(self) -> Dict[str, float]:
-        """Get current adaptive weights"""
         return self.weights.copy()
 
 

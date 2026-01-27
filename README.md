@@ -4,22 +4,10 @@ Image inpainting model combining attention mechanisms, adversarial training, and
 
 ## Quick Start
 
-### Setup
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Setup project directories
-python main.py setup
-```
-
 ### Training
 ```bash
 # Train model
 python main.py train --train_dir ./data/train
-
-# Train with custom config
-python train.py --config config.json
 ```
 
 Or with docker
