@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  arac-inpaint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arac-inpaint:latest
+    container_name: arac-inpaint
+    
+    # Enable GPU access
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    # Mount volumes for data persistence
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+      - ./results:/app/results
+      - ./samples:/app/samples
+    
+    # Environment variables
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - TORCH_HOME=/app/.cache/torch
+      - PYTHONUNBUFFERED=1
+    
+    # Shared memory size (important for PyTorch DataLoader)
+    shm_size: '8gb'
+    
+    # Default command - train with adaptive hyperparameters
+    command: python train.py
+
+  # Inference service
+  arac-inference:
+    extends: arac-inpaint
+    container_name: arac-inference
+    profiles: ["inference"]
+    command: python inference.py --checkpoint checkpoints/best_model.pth --evaluate
+
+  # TensorBoard service
+  tensorboard:
+    image: arac-inpaint:latest
+    container_name: arac-tensorboard
+    volumes:
+      - ./checkpoints:/app/checkpoints
+    ports:
+      - "6006:6006"
+    command: tensorboard --logdir=/app/checkpoints/tensorboard --host=0.0.0.0 --port=6006

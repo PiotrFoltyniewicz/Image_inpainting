@@ -1,7 +1,9 @@
 # Data directories
 /data/*
+/own_results/*
 /raw_data/*
 /results/*
+/diagrams/*
 
 # Model checkpoints and outputs
 /checkpoints/*

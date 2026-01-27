@@ -1,0 +1,26 @@
+{
+  "input_images": {
+    "twon": 15.576018211870318,
+    "mle": 11.78802475847796,
+    "pca": 29.0,
+    "pca_variance_explained": 0.9543395638465881,
+    "ambient_dim": 196608,
+    "compression_ratio_twon": 12622.481389381473
+  },
+  "masked_images": {
+    "twon": 16.815070145001034,
+    "mle": 12.42641067166041,
+    "pca": 30.0,
+    "pca_variance_explained": 0.9552944302558899,
+    "ambient_dim": 196608,
+    "compression_ratio_twon": 11692.368708818605
+  },
+  "generated_images": {
+    "twon": 65.96930689876375,
+    "mle": 50.93419765969285,
+    "pca": 36.0,
+    "pca_variance_explained": 0.9540042877197266,
+    "ambient_dim": 196608,
+    "compression_ratio_twon": 2980.2950681551633
+  }
+}
