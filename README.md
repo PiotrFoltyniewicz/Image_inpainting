@@ -89,16 +89,6 @@ data/
 
 Or put all images directly into `./data` and run script `python split_data.py`
 
-
-### What This Tests
-
-The overfitting test:
-- ✅ Verifies model can learn (should achieve near-zero loss)
-- ✅ Checks if loss functions are properly implemented
-- ✅ Validates that gradients flow correctly
-- ✅ Confirms data pipeline works
-- ✅ Saves progress visualizations to `./overfit_test_results/`
-
 ## Training
 
 ### Single GPU Training (Default)
