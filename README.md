@@ -37,16 +37,6 @@ docker-compose --profile inference up arac-inference`
 python analyze_id.py --checkpoint ./checkpoints/best_model.pth
 ```
 
-## Project Structure
-
-- `model.py` - ARAC-Inpaint architecture
-- `train.py` - Training script
-- `inference.py` - Inference and evaluation
-- `dataset.py` - Data loading and preprocessing
-- `config.json` - Model and training configuration
-- `checkpoints/` - Saved models
-- `data/` - Training/validation/test datasets
-
 ## Features
 
 - Multi-scale attention mechanisms
